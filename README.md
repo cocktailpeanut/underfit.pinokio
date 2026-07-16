@@ -10,8 +10,8 @@ Underfit lets you train LoRA adapters on top of Stable Audio 3, an audio generat
 
 | Component | Requirement |
 |-----------|-------------|
-| OS | Linux (Windows via Pinokio) |
-| GPU | NVIDIA; 16GB VRAM ideal, **8GB minimum** |
+| OS | Apple Silicon macOS (MLX), or Linux/Windows |
+| GPU | Apple Silicon GPU, or NVIDIA; 16GB VRAM ideal, **8GB minimum** |
 | Disk | ~17GB (SA3-medium model pack) |
 | Account | None required |
 
@@ -30,6 +30,11 @@ The defaults are already tuned for low VRAM (batch size 1, fp16 mixed precision)
    - Upload an audio folder to create a dataset
    - Configure and launch a fine-tuning job
    - Monitor training via loss curves and generated demos
+
+On Apple Silicon, Install also creates the separate MLX environment required
+for dataset encoding and training, including the audio decoder used for WAV
+files. If an older installation shows **Repair MLX Setup**, click it once, then
+restart the dashboard.
 
 ## API
 

@@ -4,7 +4,11 @@ module.exports = {
   description: "LoRA fine-tuning dashboard for Stable Audio 3",
   icon: "icon.png",
   menu: async (kernel, info) => {
-    let installed = info.exists("app/.venv")
+    let appInstalled = info.exists("app/.venv")
+    let mlxInstalled = kernel.platform !== "darwin"
+      || kernel.arch !== "arm64"
+      || info.exists("stable-audio-3/optimized/mlx/.venv/bin/python")
+    let installed = appInstalled && mlxInstalled
     let running = {
       install: info.running("install.js"),
       start: info.running("start.js"),
@@ -79,7 +83,7 @@ module.exports = {
       return [{
         default: true,
         icon: "fa-solid fa-plug",
-        text: "Install",
+        text: appInstalled ? "Repair MLX Setup" : "Install",
         href: "install.js",
       }]
     }
